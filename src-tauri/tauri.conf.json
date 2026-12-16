@@ -1,0 +1,57 @@
+{
+  "productName": "Markdown Editor",
+  "version": "0.1.0",
+  "identifier": "ru.markdown.editor",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Markdown Editor",
+        "width": 1450,
+        "height": 960,
+        "minWidth": 760,
+        "minHeight": 500,
+        "resizable": true,
+        "label": "main",
+        "decorations": false,
+        "shadow": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' asset: http://asset.localhost https: data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "category": "Utility",
+    "shortDescription": "Лёгкий редактор Markdown для Windows",
+    "longDescription": "Markdown Editor — приложение для открытия, редактирования и просмотра Markdown файлов.",
+    "windows": {
+      "nsis": {
+        "displayLanguageSelector": false,
+        "languages": [
+          "Russian"
+        ]
+      }
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "md",
+          "markdown"
+        ],
+        "name": "Markdown",
+        "description": "Markdown",
+        "role": "Editor"
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+[build]
+# Avoid parallel Rust compilation creating a large temporary disk footprint.
+jobs = 1

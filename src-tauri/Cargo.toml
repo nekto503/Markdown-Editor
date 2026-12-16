@@ -1,0 +1,23 @@
+[package]
+name = "markdown-editor"
+version = "0.1.0"
+description = "Markdown Editor for Windows"
+authors = ["Markdown Editor"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+
+trash = "5"
+tauri-plugin-persisted-scope = "2"
+
+[profile.release]
+lto = false
+codegen-units = 16
+strip = true
+panic = "abort"
