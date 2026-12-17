@@ -23,7 +23,7 @@ const LANGMAP={javascript:'javascript',js:'javascript',typescript:'typescript',t
 for(const [n,reg] of Object.entries({javascript,typescript,python,bash,json,xml,css,java,cpp,sql,yaml,markdown:markdownLang,rust,go,ini,diff}))hljs.registerLanguage(n,reg);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 marked.use({gfm:true,breaks:true,
-  renderer:{code(code,lang){const key=lang&&lang.trim().toLowerCase(),name=key&&LANGMAP[key]||'';
-    let html=code;if(name){try{html=hljs.highlight(code,{language:name}).value}catch(e){html=esc(code)}}else html=esc(code);
+  renderer:{code({text,lang}){const key=lang&&lang.trim().toLowerCase(),name=key&&LANGMAP[key]||'';
+    let html=text;if(name){try{html=hljs.highlight(text,{language:name}).value}catch(e){html=esc(text)}}else html=esc(text);
     return `<pre><code class="hljs language-${esc(name||'plaintext')}">${html}</code></pre>`}}});
 export const renderMd=s=>DOMPurify.sanitize(marked.parse(s,{async:false}));

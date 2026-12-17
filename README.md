@@ -1,18 +1,9 @@
 ﻿<p align="center">
-  <img src="docs/preview.svg" alt="Markdown Editor — лёгкий редактор Markdown для Windows" width="100%">
-</p>
-
-<h1 align="center">Markdown Editor</h1>
-
-<p align="center">
-  Лёгкий и быстрый редактор Markdown-файлов для Windows — с живым предпросмотром, вкладками и 9 темами оформления.
+  <img src="docs/screenshots/preview-dark.jpg" alt="Режим чтения в тёмной теме" width="100%">
 </p>
 
 <p align="center">
-  <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-2f6bed?logo=windows&logoColor=white">
-  <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white">
-  <img alt="Vite" src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white">
-  <img alt="Rust" src="https://img.shields.io/badge/Rust-1.75%2B-000000?logo=rust&logoColor=white">
+  <img src="docs/screenshots/settings-light.jpg" alt="Настройки оформления в светлой теме" width="100%">
 </p>
 
 ---
@@ -39,7 +30,9 @@
 
 ## Как это выглядит
 
-Изображение выше — схематичный макет интерфейса. После установки приложение выглядит так же: тёмная боковая панель с быстрыми действиями, вкладки вверху, панель инструментов и область редактора.
+Скриншоты выше сделаны в самом приложении: режим чтения в тёмной теме и окно настроек в светлой теме.
+
+Схематичный макет для документации — [docs/preview.svg](docs/preview.svg).
 
 ## Установка
 

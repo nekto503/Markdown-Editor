@@ -37,7 +37,7 @@ const SVG={
 const REPO='https://github.com/nekto503/Markdown-Editor';
 const icon=n=>LUC[n]?lucideEl(LUC[n]).outerHTML:`<svg viewBox="0 0 24 24">${SVG[n]||''}</svg>`;
 document.querySelectorAll('[data-i]').forEach(b=>b.innerHTML=icon(b.dataset.i));
-$('#side').innerHTML=[['new','plus','Новая вкладка'],['newWin','window','Новое окно'],['open','folder','Открыть файл'],['save','save','Сохранить'],['saveAs','saveas','Сохранить как…'],0,['print','print','Печать'],['pdf','pdf','Экспорт в PDF'],['del','trash','Удалить'],0,['quit','power','Выйти'],0,['settings','gear','Настройки'],['about','info','О приложении'],['github','github','GitHub']]
+$('#side').innerHTML=[['newWin','plus','Новое окно'],['open','folder','Открыть файл'],['save','save','Сохранить'],['saveAs','saveas','Сохранить как…'],0,['print','print','Печать'],['pdf','pdf','Экспорт в PDF'],['del','trash','Удалить'],0,['quit','power','Выйти'],0,['settings','gear','Настройки'],['about','info','О приложении'],['github','github','GitHub']]
 .map(a=>a?`<button data-cmd="${a[0]}">${icon(a[1])}${a[2]}</button>`:'<hr>').join('');
 const maxBtn=$('.win[data-cmd=max]');
 async function syncMax(){try{const m=await win.isMaximized();maxBtn.innerHTML=icon(m?'restore':'max');maxBtn.title=m?'Восстановить':'Развернуть'}catch(e){}}
@@ -238,7 +238,7 @@ async function exportPdf(){
 const showSettings=settingsUI($('#settings'),changed,{
   'Статистика':()=>{const t=text(cur),n=r=>(t.match(r)||[]).length,w=n(/[\p{L}\p{N}]+/gu);return [`Символов: ${t.length}`,`Без пробелов: ${t.replace(/\s/g,'').length}`,`Слов: ${w}`,`Строк: ${t.split('\n').length}`,`Абзацев: ${t.split(/\n\s*\n/).filter(x=>x.trim()).length}`,`Заголовков: ${n(/^#{1,6} /gm)}`,`Ссылок: ${n(/(?<!!)\[[^\]]*\]\(/g)}`,`Изображений: ${n(/!\[[^\]]*\]\(/g)}`,`Таблиц: ${n(/^\|?\s*:?-{3,}.*\|/gm)}`,`Время чтения: ~${Math.ceil(w/200)} мин`].map(x=>[x])},
   'Экспорт':()=>[['Экспорт в PDF',()=>cmd.pdf()],['Экспорт в HTML',()=>{html().then(h=>exportAs('html','<!doctype html><meta charset="utf-8">'+h))}],['Экспорт в TXT',()=>{html().then(h=>{const d=document.createElement('template');d.innerHTML=h;exportAs('txt',d.content.textContent)})}],['Копировать как HTML',()=>{html().then(h=>navigator.clipboard.writeText(h))}]],
-  'О приложении':()=>[['Markdown Editor V1'],['Библиотеки: Tauri, CodeMirror, marked'],['Сбросить все настройки',()=>{localStorage.removeItem('view');location.reload();return false}]]});
+  'О приложении':()=>[['Markdown Editor 1.0'],['Библиотеки: Tauri, CodeMirror, marked'],['Сбросить все настройки',()=>{localStorage.removeItem('view');location.reload();return false}]]});
 addEventListener('keydown',e=>{if($('#settings').open)return;const c=combo(e),a=Object.keys(KEYS).find(k=>key(k)===c);if(a&&!(reading&&/^(bold|italic)$/.test(a))){e.preventDefault();e.stopPropagation();cmd[a]()}},true);
 const keep=()=>{if(win.label==='main'&&cur)localStorage.setItem('session',JSON.stringify(conf.restore?tabs.map(t=>t.path?{p:t.path}:{d:text(t)}):[]))};
 win.onCloseRequested(async e=>{if(tabs.some(dirty)&&!await ask('Есть несохранённые изменения. Закрыть окно?',{kind:'warning'}))e.preventDefault();else keep()});
