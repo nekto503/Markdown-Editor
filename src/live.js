@@ -1,4 +1,4 @@
-import {ViewPlugin,Decoration,WidgetType} from '@codemirror/view';
+﻿import {ViewPlugin,Decoration,WidgetType} from '@codemirror/view';
 import {syntaxTree} from '@codemirror/language';
 class W extends WidgetType{
   constructor(t,from){super();this.t=t;this.from=from}
@@ -11,10 +11,12 @@ class W extends WidgetType{
   }
   ignoreEvent(){return true}
 }
+const COPY_ICON='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15V6.2A2.2 2.2 0 0 1 7.2 4H15"/></svg>';
+const CHECK_ICON='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 class C extends WidgetType{
   constructor(t){super();this.t=t}
   eq(o){return o.t===this.t}
-  toDOM(){const b=document.createElement('button');b.className='copy';b.textContent='Копировать';b.onmousedown=e=>{e.preventDefault();navigator.clipboard.writeText(this.t)};return b}
+  toDOM(){const b=document.createElement('button');b.className='copy';b.title='Скопировать код';b.setAttribute('aria-label','Скопировать код');b.innerHTML=COPY_ICON;b.onmousedown=e=>{e.preventDefault();navigator.clipboard.writeText(this.t).catch(()=>{});b.innerHTML=CHECK_ICON;b.classList.add('done');clearTimeout(b._t);b._t=setTimeout(()=>{b.innerHTML=COPY_ICON;b.classList.remove('done')},1400)};return b}
   ignoreEvent(){return true}
 }
 function build(view){

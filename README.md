@@ -1,20 +1,32 @@
 ﻿<p align="center">
-  <img src="docs/screenshots/preview-dark.jpg" alt="Режим чтения в тёмной теме" width="100%">
+  <img src="docs/screenshots/preview-dark.jpg" alt="Markdown Editor" width="100%">
+</p>
+
+<h1 align="center">👋 Привет, это Markdown Editor</h1>
+
+<p align="center">
+  <b>Лёгкий и быстрый редактор Markdown-файлов для Windows</b><br>
+  Живой предпросмотр, вкладки, 9 тем оформления — и всё это в одном небольшом приложении.
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/settings-light.jpg" alt="Настройки оформления в светлой теме" width="100%">
+  <img alt="Windows 10 | 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-2f6bed?logo=windows&logoColor=white">
+  <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white">
+  <img alt="Vite 6" src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white">
+  <img alt="Rust" src="https://img.shields.io/badge/Rust-1.75%2B-000000?logo=rust&logoColor=white">
+  <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-green">
+  <a href="https://github.com/nekto503/Markdown-Editor/releases/tag/v1.0.0"><img alt="Release" src="https://img.shields.io/badge/Release-v1.0.0-2f6bed?logo=github"></a>
 </p>
 
 ---
 
-## О приложении
+## 👀 О проекте
 
 **Markdown Editor** — настольное приложение для Windows, созданное для комфортной работы с Markdown-документами. Оно открывает файлы `.md`, `.markdown` и `.txt`, позволяет редактировать их с подсветкой синтаксиса и сразу видеть результат в режиме предпросмотра.
 
 Приложение написано на **Tauri 2** (Rust + системный WebView2), поэтому работает быстро и занимает немного места по сравнению с редакторами на Electron.
 
-## Возможности
+## ✨ Возможности
 
 - **Вкладки и несколько окон** — открывайте несколько документов одновременно.
 - **Подсветка Markdown** при редактировании, живой предпросмотр и подсветка кода.
@@ -28,21 +40,29 @@
 - **Перетаскивание файлов** в окно для быстрого открытия.
 - **Собственные кнопки окна** в цветах выбранной темы.
 
-## Как это выглядит
+## 🖼️ Скриншоты
 
-Скриншоты выше сделаны в самом приложении: режим чтения в тёмной теме и окно настроек в светлой теме.
+<p align="center">
+  <img src="docs/screenshots/preview-dark.jpg" alt="Режим чтения в тёмной теме" width="49%">
+  <img src="docs/screenshots/settings-light.jpg" alt="Настройки оформления в светлой теме" width="49%">
+</p>
 
+Скриншоты сделаны в самом приложении: режим чтения в тёмной теме и окно настроек в светлой теме.
 Схематичный макет для документации — [docs/preview.svg](docs/preview.svg).
 
-## Установка
+## 🚀 Установка
 
 ### Готовый установщик
 
-1. Перейдите в раздел [Releases](https://github.com/nekto503/Markdown-Editor/releases) и скачайте последний установщик `Markdown Editor_x.x.x_x64-setup.exe`.
+1. Перейдите в раздел [Releases](https://github.com/nekto503/Markdown-Editor/releases/tag/v1.0.0) и скачайте последний установщик `Markdown.Editor_x.x.x_x64-setup.exe`.
 2. Если готового релиза ещё нет — соберите установщик из исходников (см. ниже).
 3. Запустите установщик и следуйте инструкциям мастера.
 
 > Установщик подписан собственной иконкой и оформлен в стиле приложения. Для работы используется установленный в системе WebView2 (в Windows 10/11 он уже есть).
+
+### Портативная версия
+
+Скачайте `Markdown-Editor-1.0.0-portable.zip` из [Releases](https://github.com/nekto503/Markdown-Editor/releases/tag/v1.0.0), распакуйте в любую папку и запустите `markdown-editor.exe`.
 
 ### Сборка из исходников
 
@@ -72,7 +92,7 @@ npm install
 npm run tauri dev
 ```
 
-## Технологии
+## 🧱 Технологии
 
 | Компонент | Назначение |
 | --- | --- |
@@ -83,7 +103,7 @@ npm run tauri dev
 | [highlight.js](https://highlightjs.org/) | Подсветка синтаксиса в блоках кода |
 | [Vite](https://vite.dev/) | Сборка фронтенда |
 
-## Структура проекта
+## 📁 Структура проекта
 
 ```text
 MarkdownEditor-Tauri/
@@ -100,11 +120,11 @@ MarkdownEditor-Tauri/
 │   ├── capabilities/       # Разрешения
 │   ├── icons/              # Иконки и ресурсы установщика
 │   └── tauri.conf.json     # Конфигурация приложения
-├── docs/preview.svg        # Изображение для README
+├── docs/                   # Скриншоты и изображения для README
 └── vite.config.js
 ```
 
-## Горячие клавиши
+## ⌨️ Горячие клавиши
 
 | Действие | По умолчанию |
 | --- | --- |
@@ -121,10 +141,12 @@ MarkdownEditor-Tauri/
 
 Все сочетания можно изменить в **Настройки → Горячие клавиши**.
 
-## Участие в разработке
+## 🤝 Участие в разработке
 
 Issues и pull requests приветствуются. Если нашли ошибку или хотите предложить улучшение — откройте issue в репозитории.
 
-## Лицензия
+## 📄 Лицензия
 
 Проект распространяется под лицензией MIT. Подробности — в файле [LICENSE](LICENSE).
+
+<p align="center"><i>Сделано с ❤️ для тех, кто любит писать в Markdown</i></p>

@@ -1,4 +1,4 @@
-import {marked} from 'marked';
+﻿import {marked} from 'marked';
 import hljs from 'highlight.js/lib/core';
 import javascript from 'highlight.js/lib/languages/javascript';
 import typescript from 'highlight.js/lib/languages/typescript';
@@ -17,7 +17,6 @@ import go from 'highlight.js/lib/languages/go';
 import ini from 'highlight.js/lib/languages/ini';
 import diff from 'highlight.js/lib/languages/diff';
 import DOMPurify from 'dompurify';
-import 'highlight.js/styles/github-dark.css';
 
 const LANGMAP={javascript:'javascript',js:'javascript',typescript:'typescript',ts:'typescript',python:'python',py:'python','c++':'cpp',cpp:'cpp',c:'cpp',bash:'bash','sh':'bash',shell:'bash',json:'json',xml:'xml',html:'xml',css:'css',java:'java',sql:'sql',yaml:'yaml',yml:'yaml',markdown:'markdown',md:'markdown',rust:'rust',rs:'rust',go:'go',ini:'ini',diff:'diff',plaintext:''};
 for(const [n,reg] of Object.entries({javascript,typescript,python,bash,json,xml,css,java,cpp,sql,yaml,markdown:markdownLang,rust,go,ini,diff}))hljs.registerLanguage(n,reg);
