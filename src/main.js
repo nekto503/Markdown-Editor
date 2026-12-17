@@ -1,29 +1,8 @@
-import './fonts.js';
 import './style.css';
 import {listFold} from './fold.js';
 import {Prec,EditorSelection} from '@codemirror/state';
-import {marked} from 'marked';
-import hljs from 'highlight.js/lib/core';
-import javascript from 'highlight.js/lib/languages/javascript';
-import typescript from 'highlight.js/lib/languages/typescript';
-import python from 'highlight.js/lib/languages/python';
-import bash from 'highlight.js/lib/languages/bash';
-import json from 'highlight.js/lib/languages/json';
-import xml from 'highlight.js/lib/languages/xml';
-import css from 'highlight.js/lib/languages/css';
-import java from 'highlight.js/lib/languages/java';
-import cpp from 'highlight.js/lib/languages/cpp';
-import sql from 'highlight.js/lib/languages/sql';
-import yaml from 'highlight.js/lib/languages/yaml';
-import markdownLang from 'highlight.js/lib/languages/markdown';
-import rust from 'highlight.js/lib/languages/rust';
-import go from 'highlight.js/lib/languages/go';
-import ini from 'highlight.js/lib/languages/ini';
-import diff from 'highlight.js/lib/languages/diff';
-import DOMPurify from 'dompurify';
 import {createElement as lucideEl} from 'lucide';
-import {Settings,Strikethrough,FileText,Info,SaveAll,CircleX,Square,Power,FolderOpen,Printer,BookOpen,Undo2,Redo2,Columns2,Link,Image as ImageIcon,Code,TextQuote,List,ListOrdered,ListChecks,Table,PenLine,Save,Plus,Minus,Maximize2,Sun,Moon,Trash,FileDown,ChevronLeft,ChevronRight,Eraser} from 'lucide';
-import 'highlight.js/styles/github-dark.css';
+import {Settings,Strikethrough,Info,SaveAll,Square,Power,FolderOpen,Printer,BookOpen,Undo2,Redo2,Link,Image as ImageIcon,Code,TextQuote,List,ListOrdered,ListChecks,Table,PenLine,Save,Plus,Trash,FileDown,ChevronLeft,ChevronRight,Eraser} from 'lucide';
 import {EditorView,keymap} from '@codemirror/view';
 import {history,historyKeymap,defaultKeymap,indentWithTab,undo,redo} from '@codemirror/commands';
 import {markdown,markdownLanguage} from '@codemirror/lang-markdown';
@@ -41,23 +20,28 @@ import {indentUnit} from '@codemirror/language';
 import {conf,key,combo,KEYS,settingsUI} from './settings.js';
 import {live} from './live.js';
 
-const LANGMAP={javascript:'javascript',js:'javascript',typescript:'typescript',ts:'typescript',python:'python',py:'python','c++':'cpp',cpp:'cpp',c:'cpp',bash:'bash','sh':'bash',shell:'bash',json:'json',xml:'xml',html:'xml',css:'css',java:'java',sql:'sql',yaml:'yaml',yml:'yaml',markdown:'markdown',md:'markdown',rust:'rust',rs:'rust',go:'go',ini:'ini',diff:'diff',plaintext:''};
-for(const [n,reg] of Object.entries({javascript,typescript,python,bash,json,xml,css,java,cpp,sql,yaml,markdown:markdownLang,rust,go,ini,diff}))hljs.registerLanguage(n,reg);
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-marked.use({gfm:true,breaks:true,
-  renderer:{code(code,lang){const key=lang&&lang.trim().toLowerCase(),name=key&&LANGMAP[key]||'';
-    let html=code;if(name){try{html=hljs.highlight(code,{language:name}).value}catch(e){html=esc(code)}}else html=esc(code);
-    return `<pre><code class="hljs language-${esc(name||'plaintext')}">${html}</code></pre>`}}});
-const renderMd=s=>{const raw=marked.parse(s,{async:false});return DOMPurify.sanitize(raw)};
+let mdLoader;
+const renderMd=s=>(mdLoader||(mdLoader=import('./md.js').then(m=>m.renderMd))).then(fn=>fn(s));
 
 const $=s=>document.querySelector(s), win=getCurrentWindow();
-const LUC={plus:Plus,x:CircleX,min:Minus,max:Maximize2,strike:Strikethrough,link:Link,image:ImageIcon,code:Code,quote:TextQuote,ul:List,ol:ListOrdered,task:ListChecks,table:Table,clear:Eraser,pen:PenLine,book:BookOpen,folder:FolderOpen,save:Save,saveas:SaveAll,print:Printer,pdf:FileDown,window:Square,closetab:CircleX,power:Power,gear:Settings,undo:Undo2,redo:Redo2,left:ChevronLeft,right:ChevronRight,trash:Trash,info:Info,sun:Sun,moon:Moon,columns2:Columns2};
-const PH={x:'M6 6l12 12M18 6L6 18',bold:'M7 5h6a3.5 3.5 0 010 7H7zM7 12h7a3.5 3.5 0 010 7H7z',italic:'M10 5h8M6 19h8M14 5l-4 14',hr:'M4 12h16',github:'M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z'};
+const LUC={plus:Plus,strike:Strikethrough,link:Link,image:ImageIcon,code:Code,quote:TextQuote,ul:List,ol:ListOrdered,task:ListChecks,table:Table,clear:Eraser,pen:PenLine,book:BookOpen,folder:FolderOpen,save:Save,saveas:SaveAll,print:Printer,pdf:FileDown,window:Square,power:Power,gear:Settings,undo:Undo2,redo:Redo2,left:ChevronLeft,right:ChevronRight,trash:Trash,info:Info};
+const SVG={
+  min:'<path d="M4.5 12h15"/>',
+  max:'<rect x="4.5" y="4.5" width="15" height="15" rx="2.6"/>',
+  restore:'<path d="M7.5 7.5V6a2.5 2.5 0 0 1 2.5-2.5h8a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5h-1.5"/><rect x="3.5" y="7.5" width="13" height="13" rx="2.6"/>',
+  x:'<path d="M4.5 4.5l15 15M19.5 4.5l-15 15"/>',
+  bold:'<path d="M7 5h6a3.5 3.5 0 010 7H7zM7 12h7a3.5 3.5 0 010 7H7z"/>',
+  italic:'<path d="M10 5h8M6 19h8M14 5l-4 14"/>',
+  hr:'<path d="M4 12h16"/>',
+  github:'<path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>'};
 const REPO='https://github.com/nekto503/Markdown-Editor';
-const icon=n=>LUC[n]?lucideEl(LUC[n]).outerHTML:`<svg viewBox="0 0 24 24"><path d="${PH[n]}"/></svg>`;
-document.querySelectorAll('[data-i]').forEach(b=>{const n=b.dataset.i==='columns-2'?'columns2':b.dataset.i;b.innerHTML=icon(n)});
-$('#side').innerHTML=[['new','plus','Новая вкладка'],['newWin','window','Новое окно'],['open','folder','Открыть файл'],['save','save','Сохранить'],['saveAs','saveas','Сохранить как…'],0,['print','print','Печать'],['pdf','pdf','Экспорт в PDF'],['del','trash','Удалить'],0,['closeTab','closetab','Закрыть вкладку'],['quitWin','x','Закрыть окно'],['quit','power','Выйти'],0,['settings','gear','Настройки'],['about','info','О приложении'],['github','github','GitHub']]
+const icon=n=>LUC[n]?lucideEl(LUC[n]).outerHTML:`<svg viewBox="0 0 24 24">${SVG[n]||''}</svg>`;
+document.querySelectorAll('[data-i]').forEach(b=>b.innerHTML=icon(b.dataset.i));
+$('#side').innerHTML=[['new','plus','Новая вкладка'],['newWin','window','Новое окно'],['open','folder','Открыть файл'],['save','save','Сохранить'],['saveAs','saveas','Сохранить как…'],0,['print','print','Печать'],['pdf','pdf','Экспорт в PDF'],['del','trash','Удалить'],0,['quit','power','Выйти'],0,['settings','gear','Настройки'],['about','info','О приложении'],['github','github','GitHub']]
 .map(a=>a?`<button data-cmd="${a[0]}">${icon(a[1])}${a[2]}</button>`:'<hr>').join('');
+const maxBtn=$('.win[data-cmd=max]');
+async function syncMax(){try{const m=await win.isMaximized();maxBtn.innerHTML=icon(m?'restore':'max');maxBtn.title=m?'Восстановить':'Развернуть'}catch(e){}}
+win.onResized(syncMax);
 
 let tabs=[],cur,reading=false,curMode='edit';
 const text=t=>(t===cur?view.state:t.state).doc.toString();
@@ -74,7 +58,7 @@ const opts=txt=>{const on=(k,x)=>conf[k]?x():[];return [on('wrap',()=>EditorView
 const makeState=(doc,txt)=>EditorState.create({doc,extensions:[history(),keymap.of([indentWithTab,...defaultKeymap,...historyKeymap,...searchKeymap]),search({top:true}),
   EditorState.phrases.of({Find:'Найти',Replace:'Заменить',next:'Далее',previous:'Назад',all:'Все','match case':'Регистр','by word':'Целое слово',regexp:'Regex',replace:'Заменить','replace all':'Заменить все',close:'Закрыть'}),
   comp.of(opts(txt)),
-  EditorView.updateListener.of(u=>{if(u.docChanged){const e=$('#tabs .on span');if(e)e.textContent=label(cur);$('#status').textContent='Изменено';renderLive()}
+  EditorView.updateListener.of(u=>{if(u.docChanged){const e=$('#tabs .on span');if(e)e.textContent=label(cur);$('#status').textContent='Изменено';scheduleLive()}
   if(u.docChanged||u.selectionSet)pos()})]});
 let counted,counts='',later;
 function pos(){const d=view.state.doc,h=view.state.selection.main.head,l=d.lineAt(h),out=()=>{const l=view.state.doc.lineAt(view.state.selection.main.head);$('#pos').textContent=(conf.stats?counts:'')+`Строка: ${l.number}   Столбец: ${view.state.selection.main.head-l.from+1}   UTF-8`};
@@ -90,16 +74,20 @@ function add(doc='',path=null){const t={path,saved:doc,state:makeState(doc,plain
 async function closeTab(t=cur){if(conf.confirm&&dirty(t)&&!await ask(`Закрыть «${name(t)}» без сохранения?`,{kind:'warning'}))return;
   const i=tabs.indexOf(t);tabs.splice(i,1);if(t!==cur)return drawTabs();cur=null;tabs.length?show(tabs[Math.min(i,tabs.length-1)]):add()}
 async function closeMany(f){for(const t of tabs.filter(f))await closeTab(t)}
+let previewSeq=0,liveTimer;
 function renderPreview(doc){
-  if(!doc){const p=document.createElement('div');p.style.whiteSpace='pre-wrap';p.textContent=view.state.doc.toString();return $('#preview').replaceChildren(p)}
-  const d=$('#preview');d.innerHTML=renderMd(doc);
-  d.querySelectorAll('img').forEach(img=>{const s=img.getAttribute('src')||'';if(/^[a-zA-Z]:[\\/]|^\/|^\\\\/.test(s))img.src=convertFileSrc(s)});
-  d.querySelectorAll('a').forEach(a=>a.target='_blank');
-  d.querySelectorAll('pre').forEach(p=>{const t=p.textContent,b=document.createElement('button');b.textContent='Копировать';b.onclick=()=>navigator.clipboard.writeText(t);p.append(b)});
-  if(conf.toc){const n=document.createElement('nav');n.id='toc';d.querySelectorAll('h1,h2,h3,h4').forEach(h=>{const b=document.createElement('button');b.textContent=h.textContent;b.style.marginLeft=(h.tagName[1]-1)*14+'px';b.onclick=()=>h.scrollIntoView();n.append(b)});d.prepend(n)}
-  checkLinks(d);
+  if(!doc){previewSeq++;clearTimeout(liveTimer);const p=document.createElement('div');p.style.whiteSpace='pre-wrap';p.textContent=view.state.doc.toString();return Promise.resolve($('#preview').replaceChildren(p))}
+  const seq=++previewSeq;
+  return renderMd(doc).then(html=>{if(seq!==previewSeq)return;const d=$('#preview');if(!d)return;
+    d.innerHTML=html;
+    d.querySelectorAll('img').forEach(img=>{const s=img.getAttribute('src')||'';if(/^[a-zA-Z]:[\\/]|^\/|^\\\\/.test(s))img.src=convertFileSrc(s)});
+    d.querySelectorAll('a').forEach(a=>a.target='_blank');
+    d.querySelectorAll('pre').forEach(p=>{const t=p.textContent,b=document.createElement('button');b.textContent='Копировать';b.onclick=()=>navigator.clipboard.writeText(t);p.append(b)});
+    if(conf.toc){const n=document.createElement('nav');n.id='toc';d.querySelectorAll('h1,h2,h3,h4').forEach(h=>{const b=document.createElement('button');b.textContent=h.textContent;b.style.marginLeft=(h.tagName[1]-1)*14+'px';b.onclick=()=>h.scrollIntoView();n.append(b)});d.prepend(n)}
+    checkLinks(d)});
 }
-function renderLive(){if(curMode==='split'||curMode==='read'){const doc=view.state.doc.toString();renderPreview(plain(cur.path)?'':doc)}}
+function renderLive(){clearTimeout(liveTimer);if(curMode==='split'||curMode==='read'){const doc=view.state.doc.toString();return renderPreview(plain(cur.path)?'':doc)}return Promise.resolve()}
+function scheduleLive(){if(curMode!=='split'&&curMode!=='read')return;clearTimeout(liveTimer);liveTimer=setTimeout(renderLive,120)}
 let linkTimer;
 function checkLinks(d){
   clearTimeout(linkTimer);linkTimer=setTimeout(async()=>{
@@ -162,14 +150,14 @@ async function load(path){try{const had=tabs.find(t=>t.path===path);if(had)retur
   const raw=await readTextFile(path),doc=raw.replace(/\r\n/g,'\n'),empty=!cur.path&&!text(cur)?cur:null;
   add(doc,path).crlf=raw.includes('\r\n');if(empty){tabs.splice(tabs.indexOf(empty),1);drawTabs()}}catch(e){message('Не удалось открыть: '+e)}}
 async function openFile(){const p=await open({filters:[{name:'Текст и Markdown',extensions:['md','markdown','txt']},{name:'Все файлы',extensions:['*']}]});if(p)load(p)}
-function print(){const r=reading;mode(true);document.title=name(cur).replace(/\.\w+$/,'');
-  addEventListener('afterprint',()=>{document.title='Markdown Editor';mode(r)},{once:true});window.print()}
+async function print(){const r=reading;mode(true);document.title=name(cur).replace(/\.\w+$/,'');
+  addEventListener('afterprint',()=>{document.title='Markdown Editor';mode(r)},{once:true});await renderLive();window.print()}
 async function del(){const t=cur;if(!t.path)return closeTab();
   if(!await ask(`Переместить «${name(t)}» в корзину?`,{kind:'warning'}))return;
   try{await invoke('trash_file',{path:t.path});t.saved=text(t);closeTab(t)}catch(e){message('Не удалось удалить: '+e)}}
 const cmd={new:()=>{reading=false;add()},open:openFile,save:()=>write(),saveAs:()=>write(true),closeTab:()=>closeTab(),
 newWin:()=>new WebviewWindow('w'+Date.now(),{title:'Markdown Editor',width:1200,height:800,decorations:false}),
-min:()=>win.minimize(),max:()=>win.toggleMaximize(),quitWin:()=>win.close(),quit:async()=>(await getAllWindows()).forEach(w=>w.close()),
+min:()=>win.minimize(),max:()=>win.toggleMaximize().then(syncMax),quitWin:()=>win.close(),quit:async()=>(await getAllWindows()).forEach(w=>w.close()),
 print,del,pdf:()=>exportPdf(),undo:()=>undo(view),redo:()=>redo(view),settings:()=>showSettings(),tab:()=>cmd.new(),toggle:()=>mode(!reading),split:()=>cmd.split(),find:()=>{mode(false);openSearchPanel(view)},replace:()=>cmd.find(),about:()=>$('#about').showModal(),github:()=>invoke('open_url',{url:REPO}),
 edit:()=>mode(false),read:()=>mode(true),split:()=>setViewMode(curMode==='split'?'edit':'split'),bold:()=>wrap('**'),italic:()=>wrap('*'),strike:()=>wrap('~~'),code:()=>wrap('`'),link:()=>wrap('[','](https://)'),image:()=>wrap('![','](путь)'),quote:()=>prefix('> '),
 clear:()=>{const {from,to}=view.state.selection.main;const s=view.state.sliceDoc(from,to);if(s)insert(s.replace(/\*\*|~~|[*`]|^#{1,6} |^> /gm,''))}};
@@ -215,7 +203,7 @@ function changed(){apply();if(!cur)return;const fx=t=>comp.reconfigure(opts(plai
 media.onchange=apply;
 
 let timer;function autosave(){clearInterval(timer);if(conf.autosave)timer=setInterval(async()=>{for(const t of tabs.filter(t=>t.path&&dirty(t))){const s=text(t);try{await writeTextFile(t.path,(conf.eol==='crlf'||conf.eol==='auto'&&t.crlf)?s.replace(/\n/g,'\r\n'):s);t.saved=s;drawTabs()}catch(e){$('#status').textContent='Ошибка автосохранения'}}},conf.every*1000)}
-const html=()=>renderMd(text(cur));
+const html=async()=>renderMd(text(cur));
 async function exportAs(ext,data){const path=await save({defaultPath:name(cur).replace(/\.\w+$/,'')+'.'+ext,filters:[{name:ext,extensions:[ext]}]});if(path)await writeTextFile(path,data)}
 const tpl={'Заметка':'# Заметка\n\n','README':'# Проект\n\nОписание.\n\n## Установка\n\n## Использование\n','Документация':'# Название\n\n## Обзор\n\n## API\n\n## Примеры\n','Список задач':'# Задачи\n\n- [ ] \n','Дневник':'# '+new Date().toLocaleDateString('ru')+'\n\n'};
 // Resizable sidebar: wide, icon rail, or fully hidden.
@@ -239,6 +227,7 @@ paneResize.addEventListener('pointerup',()=>{paneDrag=false;document.body.style.
 async function exportPdf(){
   const previous=curMode, previousTitle=document.title, prevStatus=$('#status').textContent;
   setViewMode('read'); document.title=(name(cur).replace(/\.\w+$/,'')||'Markdown');
+  await renderLive();
   setTimeout(()=>{$('#status').textContent='В диалоге печати выберите принтер «Сохранить как PDF»'},100) ;
   const restore=()=>{document.title=previousTitle;setViewMode(previous);$('#status').textContent=prevStatus};
   const onAfter=()=>{removeEventListener('afterprint',onAfter);restore()};
@@ -248,7 +237,7 @@ async function exportPdf(){
 }
 const showSettings=settingsUI($('#settings'),changed,{
   'Статистика':()=>{const t=text(cur),n=r=>(t.match(r)||[]).length,w=n(/[\p{L}\p{N}]+/gu);return [`Символов: ${t.length}`,`Без пробелов: ${t.replace(/\s/g,'').length}`,`Слов: ${w}`,`Строк: ${t.split('\n').length}`,`Абзацев: ${t.split(/\n\s*\n/).filter(x=>x.trim()).length}`,`Заголовков: ${n(/^#{1,6} /gm)}`,`Ссылок: ${n(/(?<!!)\[[^\]]*\]\(/g)}`,`Изображений: ${n(/!\[[^\]]*\]\(/g)}`,`Таблиц: ${n(/^\|?\s*:?-{3,}.*\|/gm)}`,`Время чтения: ~${Math.ceil(w/200)} мин`].map(x=>[x])},
-  'Экспорт':()=>[['Экспорт в PDF',()=>cmd.pdf()],['Экспорт в HTML',()=>{exportAs('html','<!doctype html><meta charset="utf-8">'+html())}],['Экспорт в TXT',()=>{const d=document.createElement('template');d.innerHTML=html();exportAs('txt',d.content.textContent)}],['Копировать как HTML',()=>{navigator.clipboard.writeText(html())}]],
+  'Экспорт':()=>[['Экспорт в PDF',()=>cmd.pdf()],['Экспорт в HTML',()=>{html().then(h=>exportAs('html','<!doctype html><meta charset="utf-8">'+h))}],['Экспорт в TXT',()=>{html().then(h=>{const d=document.createElement('template');d.innerHTML=h;exportAs('txt',d.content.textContent)})}],['Копировать как HTML',()=>{html().then(h=>navigator.clipboard.writeText(h))}]],
   'О приложении':()=>[['Markdown Editor V1'],['Библиотеки: Tauri, CodeMirror, marked'],['Сбросить все настройки',()=>{localStorage.removeItem('view');location.reload();return false}]]});
 addEventListener('keydown',e=>{if($('#settings').open)return;const c=combo(e),a=Object.keys(KEYS).find(k=>key(k)===c);if(a&&!(reading&&/^(bold|italic)$/.test(a))){e.preventDefault();e.stopPropagation();cmd[a]()}},true);
 const keep=()=>{if(win.label==='main'&&cur)localStorage.setItem('session',JSON.stringify(conf.restore?tabs.map(t=>t.path?{p:t.path}:{d:text(t)}):[]))};
@@ -260,7 +249,7 @@ win.onCloseRequested(async e=>{if(tabs.some(dirty)&&!await ask('Есть нес�
   if(file)await load(file);
   if(tabs.length===1&&cur===first&&main&&!localStorage.getItem('session')){const d="# Markdown Editor\n\nЛёгкий и быстрый редактор Markdown файлов для Windows.\n\n- [x] Красивый интерфейс\n- [x] Поддержка всех возможностей\n- [x] Мгновенное сохранение\n\n```js\nconsole.log('Hello, Markdown!');\n```\n";view.dispatch({changes:{from:0,insert:d}});first.saved=d;drawTabs()}
   if(tabs.length>1&&!first.path&&!text(first)){tabs.splice(tabs.indexOf(first),1);drawTabs()}
-  if(conf.maximized)win.maximize();setInterval(keep,3000);autosave()})();
+  if(conf.maximized)win.maximize();syncMax();setInterval(keep,3000);autosave()})();
 apply();
 
 win.onDragDropEvent(async e=>{const t=e.payload.type;

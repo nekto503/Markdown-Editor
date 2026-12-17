@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="Интерфейс Markdown Editor">
+  <defs>
+    <clipPath id="win"><rect x="16" y="16" width="1168" height="728" rx="16"/></clipPath>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#2f6bed"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs>
+  <g font-family="'Segoe UI', Arial, sans-serif">
+    <rect x="16" y="16" width="1168" height="728" rx="16" fill="#181b27" stroke="#2b3044" stroke-width="1.5" filter="url(#shadow)"/>
+    <g clip-path="url(#win)">
+      <rect x="16" y="16" width="220" height="728" fill="#141722"/>
+      <line x1="236" y1="16" x2="236" y2="744" stroke="#262a3a"/>
+
+      <rect x="30" y="30" width="28" height="28" rx="7" fill="url(#accent)"/>
+      <text x="44" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">M</text>
+      <text x="70" y="49" font-size="14" font-weight="600" fill="#e8eaf2">Markdown Editor</text>
+
+      <g font-size="13" fill="#c7cde0">
+        <g transform="translate(32,96)"><path d="M8 0v16M0 8h16" stroke="#9aa3bd" stroke-width="1.7" stroke-linecap="round"/><text x="34" y="14">Новая вкладка</text></g>
+        <g transform="translate(32,134)"><rect x="1" y="1" width="14" height="14" rx="3" fill="none" stroke="#9aa3bd" stroke-width="1.7"/><text x="34" y="14">Новое окно</text></g>
+        <g transform="translate(32,172)"><path d="M1 4.5V2.5A1.5 1.5 0 0 1 2.5 1h4l2 2h5A1.5 1.5 0 0 1 15 4.5v8A1.5 1.5 0 0 1 13.5 14h-11A1.5 1.5 0 0 1 1 12.5z" fill="none" stroke="#9aa3bd" stroke-width="1.6" stroke-linejoin="round"/><text x="34" y="14">Открыть файл</text></g>
+        <g transform="translate(32,210)"><path d="M2 2h7l4 4v8H2zM9 2v4h4" fill="none" stroke="#9aa3bd" stroke-width="1.6" stroke-linejoin="round"/><text x="34" y="14">Сохранить</text></g>
+        <g transform="translate(32,248)"><rect x="1" y="1" width="14" height="14" rx="2.5" fill="none" stroke="#9aa3bd" stroke-width="1.6"/><path d="M4 11l2.5-3 2 2 3-4" fill="none" stroke="#9aa3bd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="14">Сохранить как…</text></g>
+        <line x1="30" y1="292" x2="222" y2="292" stroke="#262a3a"/>
+        <g transform="translate(32,308)"><rect x="1" y="3" width="14" height="9" rx="2" fill="none" stroke="#9aa3bd" stroke-width="1.6"/><path d="M4 1.5h8M4 13.5h8M5 7.5h6" stroke="#9aa3bd" stroke-width="1.5" stroke-linecap="round"/><text x="34" y="14">Печать</text></g>
+        <g transform="translate(32,346)"><path d="M3 1h7l4 4v10H3z" fill="none" stroke="#9aa3bd" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 9h5M6 12h4" stroke="#9aa3bd" stroke-width="1.5" stroke-linecap="round"/><text x="34" y="14">Экспорт в PDF</text></g>
+        <g transform="translate(32,384)"><path d="M3 4h10M6 4V2.5h4V4M4 4l1 10h6l1-10" fill="none" stroke="#9aa3bd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="14">Удалить</text></g>
+        <line x1="30" y1="428" x2="222" y2="428" stroke="#262a3a"/>
+        <g transform="translate(32,444)"><path d="M8 1v6M4.5 3.5a5.5 5.5 0 1 0 7 0" fill="none" stroke="#9aa3bd" stroke-width="1.6" stroke-linecap="round"/><text x="34" y="14">Выйти</text></g>
+        <line x1="30" y1="488" x2="222" y2="488" stroke="#262a3a"/>
+        <g transform="translate(32,504)"><circle cx="8" cy="8" r="2.5" fill="none" stroke="#9aa3bd" stroke-width="1.6"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.5 3.5l1.4 1.4M11.1 11.1l1.4 1.4M12.5 3.5l-1.4 1.4M4.9 11.1l-1.4 1.4" stroke="#9aa3bd" stroke-width="1.5" stroke-linecap="round"/><text x="34" y="14">Настройки</text></g>
+        <g transform="translate(32,542)"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#9aa3bd" stroke-width="1.6"/><path d="M8 7v4M8 4.5v.5" stroke="#9aa3bd" stroke-width="1.7" stroke-linecap="round"/><text x="34" y="14">О приложении</text></g>
+      </g>
+
+      <rect x="30" y="658" width="192" height="38" rx="10" fill="#1f2331" stroke="#2b3044"/>
+      <g transform="translate(76,669)">
+        <path d="M8 .3C3.6.3.1 3.8.1 8.2c0 3.5 2.3 6.5 5.4 7.5.4.1.5-.2.5-.4 0-.2 0-.8 0-1.5-2.2.5-2.7-.9-2.7-.9-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-3.9 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8.6-.2 1.3-.3 2-.3s1.3.1 2 .3c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.5.8 1.3.8 2.1 0 3-1.8 3.7-3.6 3.9.3.3.5.7.5 1.5 0 1.1 0 2 0 2.2 0 .2.1.5.5.4 3.2-1 5.4-3.9 5.4-7.5C15.9 3.8 12.4.3 8 .3z" fill="#e8eaf2"/>
+        <text x="24" y="15" font-size="13" font-weight="600" fill="#e8eaf2">GitHub</text>
+      </g>
+
+      <rect x="236" y="16" width="948" height="52" fill="#161925"/>
+      <path d="M268 68V30a8 8 0 0 1 8-8h116a8 8 0 0 1 8 8v38z" fill="#181b27"/>
+      <text x="282" y="52" font-size="13" fill="#e8eaf2">README.md</text>
+      <path d="M388 44l9 9M397 44l-9 9" stroke="#8f97b0" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="430" y="52" font-size="13" fill="#8f97b0">notes.md</text>
+      <path d="M518 44l9 9M527 44l-9 9" stroke="#7d85a0" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M570 46v12M564 52h12" stroke="#8f97b0" stroke-width="1.7" stroke-linecap="round"/>
+
+      <g transform="translate(0,0)" stroke="#e8eaf2" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1074 42h14"/>
+        <path d="M1129 39v-3.2c0-1.3 1-2.3 2.3-2.3h7.2c1.3 0 2.3 1 2.3 2.3v7.2c0 1.3-1 2.3-2.3 2.3h-1.2"/>
+        <rect x="1115" y="39" width="11" height="11" rx="2.2"/>
+        <path d="M1168 39l9 9M1177 39l-9 9"/>
+      </g>
+
+      <rect x="236" y="68" width="948" height="56" fill="#181b27"/>
+      <line x1="236" y1="124" x2="1184" y2="124" stroke="#262a3a"/>
+
+      <g transform="translate(256,84)" fill="none" stroke="#9aa3bd" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 3L2 8l4 5M10 7a5 5 0 0 1 2 6"/>
+        <path d="M30 3l4 5-4 5M26 7a5 5 0 0 0-2 6"/>
+      </g>
+      <text x="310" y="100" font-size="12.5" font-weight="600" fill="#c7cde0">H1 ▾</text>
+      <g transform="translate(362,84)" font-size="13" font-weight="700" fill="#c7cde0">
+        <text x="0" y="14">B</text><text x="36" y="14" font-style="italic" font-weight="500">I</text><text x="70" y="14" text-decoration="line-through" font-weight="500">S</text>
+        <path d="M106 4l-4 6h4l-4 6M110 4l-4 6h4l-4 6M146 1v14M142 5h8M142 12h8M140 8.5h12" fill="none" stroke="#9aa3bd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="174" y="14" font-size="15" font-weight="500" fill="#9aa3bd">≡</text>
+        <path d="M204 2l8 4-3.5 1.5L207 11zM203 12l5-5" fill="none" stroke="#9aa3bd" stroke-width="1.6" stroke-linejoin="round"/>
+      </g>
+      <path d="M1080 96v12M1074 102h12" stroke="#8f97b0" stroke-width="1.7" stroke-linecap="round"/>
+      <rect x="1106" y="80" width="60" height="34" rx="11" fill="#1f2331"/>
+      <rect x="1108" y="82" width="28" height="30" rx="9" fill="#2f6bed"/>
+      <path d="M1120 89l7 4-2.5 1.5L1123 97zM1119 98l4-4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M1146 90c0-2 1.5-3.5 3.5-3.5h3.5l3 3.5-3 3.5h-3.5c-2 0-3.5-1.5-3.5-3.5z" fill="none" stroke="#c7cde0" stroke-width="1.6" stroke-linejoin="round"/>
+
+      <g>
+        <text x="248" y="136" font-family="Consolas, monospace" font-size="11" fill="#5b647e">1</text>
+        <text x="248" y="160" font-family="Consolas, monospace" font-size="11" fill="#5b647e">2</text>
+        <text x="248" y="184" font-family="Consolas, monospace" font-size="11" fill="#5b647e">3</text>
+        <text x="248" y="212" font-family="Consolas, monospace" font-size="11" fill="#5b647e">4</text>
+        <text x="248" y="236" font-family="Consolas, monospace" font-size="11" fill="#5b647e">5</text>
+        <text x="248" y="260" font-family="Consolas, monospace" font-size="11" fill="#5b647e">6</text>
+        <text x="248" y="284" font-family="Consolas, monospace" font-size="11" fill="#5b647e">7</text>
+        <text x="248" y="308" font-family="Consolas, monospace" font-size="11" fill="#5b647e">8</text>
+        <text x="248" y="332" font-family="Consolas, monospace" font-size="11" fill="#5b647e">9</text>
+
+        <text x="266" y="150" font-size="21" font-weight="700" fill="#e8eaf2"># Markdown Editor</text>
+        <text x="266" y="178" font-size="13" fill="#9aa3bd">Лёгкий и быстрый редактор Markdown для Windows</text>
+        <text x="266" y="210" font-size="16" font-weight="600" fill="#79a7ff">## Возможности</text>
+        <text x="266" y="236" font-size="13" fill="#d5d9e8">- Вкладки и несколько окон</text>
+        <text x="266" y="260" font-size="13" fill="#d5d9e8">- Живой предпросмотр</text>
+        <text x="266" y="284" font-size="13" fill="#d5d9e8">- 9 тем оформления</text>
+      </g>
+
+      <rect x="266" y="304" width="420" height="138" rx="10" fill="#1f2331" stroke="#262a3a"/>
+      <g font-family="Consolas, monospace" font-size="12.5">
+        <text x="282" y="328" fill="#8b94b0">8</text><text x="352" y="328" fill="#8b94b0">/</text><text x="368" y="328" fill="#e8eaf2">/</text>
+        <text x="286" y="352" fill="#7ee787">import</text><text x="340" y="352" fill="#e8eaf2">{</text><text x="352" y="352" fill="#79c0ff">Editor</text><text x="398" y="352" fill="#e8eaf2">}</text><text x="414" y="352" fill="#7ee787">from</text><text x="452" y="352" fill="#a5d6ff">'./editor'</text>
+        <text x="286" y="376" fill="#ff7b72">const</text><text x="326" y="376" fill="#e8eaf2">app</text><text x="354" y="376" fill="#e8eaf2">=</text><text x="370" y="376" fill="#7ee787">new</text><text x="398" y="376" fill="#79c0ff">Editor</text><text x="444" y="376" fill="#e8eaf2">()</text>
+        <text x="286" y="400" fill="#79c0ff">app</text><text x="310" y="400" fill="#e8eaf2">.</text><text x="318" y="400" fill="#d2a8ff">ready</text><text x="358" y="400" fill="#e8eaf2">()</text>
+        <text x="282" y="424" fill="#8b94b0">9</text><text x="296" y="424" fill="#8b94b0">/ / /</text>
+      </g>
+
+      <line x1="716" y1="124" x2="716" y2="704" stroke="#262a3a"/>
+      <g>
+        <text x="738" y="164" font-size="24" font-weight="700" fill="#e8eaf2">Markdown Editor</text>
+        <text x="738" y="192" font-size="13.5" fill="#aeb5cc">Лёгкий и быстрый редактор Markdown-файлов для Windows.</text>
+        <text x="738" y="226" font-size="17" font-weight="600" fill="#79a7ff">Возможности</text>
+        <g font-size="13.5" fill="#d5d9e8">
+          <rect x="738" y="242" width="13" height="13" rx="3" fill="#2f6bed"/><path d="M741 248.5l2.5 2.5 4-5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="760" y="254">Вкладки и несколько окон</text>
+          <rect x="738" y="268" width="13" height="13" rx="3" fill="#2f6bed"/><path d="M741 274.5l2.5 2.5 4-5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="760" y="280">Живой предпросмотр и подсветка кода</text>
+          <rect x="738" y="294" width="13" height="13" rx="3" fill="#2f6bed"/><path d="M741 300.5l2.5 2.5 4-5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="760" y="306">9 тем оформления и гибкие настройки</text>
+        </g>
+        <rect x="738" y="330" width="420" height="104" rx="10" fill="#1f2331" stroke="#262a3a"/>
+        <g font-family="Consolas, monospace" font-size="12.5">
+          <text x="754" y="354" fill="#ff7b72">const</text><text x="794" y="354" fill="#e8eaf2">app</text><text x="822" y="354" fill="#e8eaf2">=</text><text x="838" y="354" fill="#7ee787">new</text><text x="866" y="354" fill="#79c0ff">Editor</text><text x="912" y="354" fill="#e8eaf2">()</text>
+          <text x="754" y="378" fill="#79c0ff">app</text><text x="778" y="378" fill="#e8eaf2">.</text><text x="786" y="378" fill="#d2a8ff">ready</text><text x="826" y="378" fill="#e8eaf2">()</text>
+          <text x="754" y="402" fill="#8b94b0">// готово</text>
+        </g>
+        <text x="738" y="476" font-size="17" font-weight="600" fill="#79a7ff">Таблица</text>
+        <g font-size="12" fill="#c7cde0">
+          <rect x="738" y="490" width="420" height="30" fill="#1f2331"/>
+          <text x="754" y="510" font-weight="600">Возможность</text><text x="970" y="510" font-weight="600">Статус</text>
+          <line x1="738" y1="520" x2="1158" y2="520" stroke="#262a3a"/>
+          <text x="754" y="542">Вкладки</text><text x="970" y="542">Да</text>
+          <line x1="738" y1="552" x2="1158" y2="552" stroke="#262a3a"/>
+          <text x="754" y="574">Экспорт PDF</text><text x="970" y="574">Да</text>
+          <line x1="738" y1="584" x2="1158" y2="584" stroke="#262a3a"/>
+        </g>
+      </g>
+
+      <rect x="16" y="704" width="1168" height="40" fill="#161925"/>
+      <line x1="16" y1="704" x2="1184" y2="704" stroke="#262a3a"/>
+      <circle cx="36" cy="725" r="4" fill="#4ccf5a"/>
+      <text x="48" y="729" font-size="12.5" fill="#c7cde0">Готово</text>
+      <text x="1170" y="729" text-anchor="end" font-size="12" fill="#9aa3bd">Слов: 124   Символов: 812   Строка: 4   Столбец: 12   UTF-8</text>
+    </g>
+  </g>
+</svg>
