@@ -50,18 +50,6 @@
   <img src="docs/screenshots/app-preview.png" alt="Редактор в тёмной теме" width="100%">
 </p>
 
-Режим чтения:
-
-<p align="center">
-  <img src="docs/screenshots/preview-dark.jpg" alt="Режим чтения в тёмной теме" width="100%">
-</p>
-
-Настройки оформления:
-
-<p align="center">
-  <img src="docs/screenshots/settings-light.jpg" alt="Настройки оформления" width="100%">
-</p>
-
 Скриншоты сделаны в самом приложении.
 
 ## Установка
