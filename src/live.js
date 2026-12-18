@@ -11,14 +11,6 @@ class W extends WidgetType{
   }
   ignoreEvent(){return true}
 }
-const COPY_ICON='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15V6.2A2.2 2.2 0 0 1 7.2 4H15"/></svg>';
-const CHECK_ICON='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-class C extends WidgetType{
-  constructor(t){super();this.t=t}
-  eq(o){return o.t===this.t}
-  toDOM(){const b=document.createElement('button');b.className='copy';b.title='Скопировать код';b.setAttribute('aria-label','Скопировать код');b.innerHTML=COPY_ICON;b.onmousedown=e=>{e.preventDefault();navigator.clipboard.writeText(this.t).catch(()=>{});b.innerHTML=CHECK_ICON;b.classList.add('done');clearTimeout(b._t);b._t=setTimeout(()=>{b.innerHTML=COPY_ICON;b.classList.remove('done')},1400)};return b}
-  ignoreEvent(){return true}
-}
 function build(view){
   const {state}=view,out=[],doc=state.doc;
   const active=(a,b)=>view.hasFocus&&state.selection.ranges.some(r=>r.from<=b&&r.to>=a);
@@ -28,7 +20,7 @@ function build(view){
     const {name,from,to}=n,par=n.node.parent,line=doc.lineAt(from);
     const h=name.match(/^(?:ATX|Setext)Heading(\d)/);
     if(h)lines(from,to,'h'+h[1]);
-    else if(name==='FencedCode'){lines(from,to,'code');const t=n.node.getChild('CodeText');if(t)out.push(Decoration.widget({widget:new C(doc.sliceString(t.from,t.to)),side:1}).range(doc.lineAt(t.from).to))}
+    else if(name==='FencedCode'){lines(from,to,'code')}
     else if(name==='Blockquote')lines(from,to,'quote');
     else if(/^(StrongEmphasis|Emphasis|Strikethrough|InlineCode|Link|Table)$/.test(name))out.push(Decoration.mark({class:'md-'+name}).range(from,to));
     if(name==='HeaderMark'&&par.name.startsWith('ATX')){if(!active(line.from,line.to))hide(from,Math.min(to+1,line.to))}

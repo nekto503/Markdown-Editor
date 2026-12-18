@@ -1,8 +1,4 @@
-﻿<p align="center">
-  <img src="docs/screenshots/preview-dark.jpg" alt="Markdown Editor" width="100%">
-</p>
-
-<h1 align="center">👋 Привет, это Markdown Editor</h1>
+﻿# Markdown Editor
 
 <p align="center">
   <b>Лёгкий и быстрый редактор Markdown-файлов для Windows</b><br>
@@ -15,22 +11,22 @@
   <img alt="Vite 6" src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white">
   <img alt="Rust" src="https://img.shields.io/badge/Rust-1.75%2B-000000?logo=rust&logoColor=white">
   <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-green">
-  <a href="https://github.com/nekto503/Markdown-Editor/releases/tag/v1.0.0"><img alt="Release" src="https://img.shields.io/badge/Release-v1.0.0-2f6bed?logo=github"></a>
+  <a href="https://github.com/nekto503/Markdown-Editor/releases/tag/v1.1.0"><img alt="Release" src="https://img.shields.io/badge/Release-v1.1.0-2f6bed?logo=github"></a>
 </p>
 
 ---
 
-## 👀 О проекте
+## О проекте
 
 **Markdown Editor** — настольное приложение для Windows, созданное для комфортной работы с Markdown-документами. Оно открывает файлы `.md`, `.markdown` и `.txt`, позволяет редактировать их с подсветкой синтаксиса и сразу видеть результат в режиме предпросмотра.
 
 Приложение написано на **Tauri 2** (Rust + системный WebView2), поэтому работает быстро и занимает немного места по сравнению с редакторами на Electron.
 
-## ✨ Возможности
+## Возможности
 
 - **Вкладки и несколько окон** — открывайте несколько документов одновременно.
-- **Подсветка Markdown** при редактировании, живой предпросмотр и подсветка кода.
-- **Три режима просмотра**: редактирование, чтение и «редактор и просмотр рядом».
+- **Подсветка Markdown** при редактировании, предпросмотр и подсветка кода в 9 темах.
+- **Два режима работы**: редактирование и чтение с полностью отрендеренным документом.
 - **9 тем оформления**: Светлая, Сепия, Роза, Ночь, Чёрная, Норд, Лес, Слива и «Как в Windows».
 - **Гибкие настройки**: акцентный цвет, фон редактора, цвет текста, размер шрифта, межстрочный интервал, ширина текста, отступы, скругление углов, плотность меню.
 - **Нативная работа с файлами**: открытие, сохранение, «Сохранить как…», удаление в корзину.
@@ -40,21 +36,39 @@
 - **Перетаскивание файлов** в окно для быстрого открытия.
 - **Собственные кнопки окна** в цветах выбранной темы.
 
-## 🖼️ Скриншоты
+## Скриншоты
+
+Окно редактора в тёмной теме:
 
 <p align="center">
-  <img src="docs/screenshots/preview-dark.jpg" alt="Режим чтения в тёмной теме" width="49%">
-  <img src="docs/screenshots/settings-light.jpg" alt="Настройки оформления в светлой теме" width="49%">
+  <img src="docs/screenshots/app-window.png" alt="Окно Markdown Editor" width="100%">
 </p>
 
-Скриншоты сделаны в самом приложении: режим чтения в тёмной теме и окно настроек в светлой теме.
-Схематичный макет для документации — [docs/preview.svg](docs/preview.svg).
+Редактор с документом и подсвеченным кодом:
 
-## 🚀 Установка
+<p align="center">
+  <img src="docs/screenshots/app-preview.png" alt="Редактор в тёмной теме" width="100%">
+</p>
+
+Режим чтения:
+
+<p align="center">
+  <img src="docs/screenshots/preview-dark.jpg" alt="Режим чтения в тёмной теме" width="100%">
+</p>
+
+Настройки оформления:
+
+<p align="center">
+  <img src="docs/screenshots/settings-light.jpg" alt="Настройки оформления" width="100%">
+</p>
+
+Скриншоты сделаны в самом приложении.
+
+## Установка
 
 ### Готовый установщик
 
-1. Перейдите в раздел [Releases](https://github.com/nekto503/Markdown-Editor/releases/tag/v1.0.0) и скачайте последний установщик `Markdown.Editor_x.x.x_x64-setup.exe`.
+1. Перейдите в раздел [Releases](https://github.com/nekto503/Markdown-Editor/releases/tag/v1.1.0) и скачайте последний установщик `Markdown.Editor_x.x.x_x64-setup.exe`.
 2. Если готового релиза ещё нет — соберите установщик из исходников (см. ниже).
 3. Запустите установщик и следуйте инструкциям мастера.
 
@@ -62,7 +76,7 @@
 
 ### Портативная версия
 
-Скачайте `Markdown-Editor-1.0.0-portable.zip` из [Releases](https://github.com/nekto503/Markdown-Editor/releases/tag/v1.0.0), распакуйте в любую папку и запустите `markdown-editor.exe`.
+Скачайте `Markdown-Editor-1.1.0-portable.zip` из [Releases](https://github.com/nekto503/Markdown-Editor/releases/tag/v1.1.0), распакуйте в любую папку и запустите `markdown-editor.exe`.
 
 ### Сборка из исходников
 
@@ -92,7 +106,7 @@ npm install
 npm run tauri dev
 ```
 
-## 🧱 Технологии
+## Технологии
 
 | Компонент | Назначение |
 | --- | --- |
@@ -103,7 +117,7 @@ npm run tauri dev
 | [highlight.js](https://highlightjs.org/) | Подсветка синтаксиса в блоках кода |
 | [Vite](https://vite.dev/) | Сборка фронтенда |
 
-## 📁 Структура проекта
+## Структура проекта
 
 ```text
 MarkdownEditor-Tauri/
@@ -124,7 +138,7 @@ MarkdownEditor-Tauri/
 └── vite.config.js
 ```
 
-## ⌨️ Горячие клавиши
+## Горячие клавиши
 
 | Действие | По умолчанию |
 | --- | --- |
@@ -141,12 +155,12 @@ MarkdownEditor-Tauri/
 
 Все сочетания можно изменить в **Настройки → Горячие клавиши**.
 
-## 🤝 Участие в разработке
+## Участие в разработке
 
 Issues и pull requests приветствуются. Если нашли ошибку или хотите предложить улучшение — откройте issue в репозитории.
 
-## 📄 Лицензия
+## Лицензия
 
 Проект распространяется под лицензией MIT. Подробности — в файле [LICENSE](LICENSE).
 
-<p align="center"><i>Сделано с ❤️ для тех, кто любит писать в Markdown</i></p>
+<p align="center"><i>Сделано для тех, кто любит писать в Markdown</i></p>

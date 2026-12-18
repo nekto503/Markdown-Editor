@@ -1,5 +1,4 @@
 ﻿import './style.css';
-import {listFold} from './fold.js';
 import {Prec,EditorSelection} from '@codemirror/state';
 import {createElement as lucideEl} from 'lucide';
 import {Settings,Strikethrough,Info,SaveAll,Square,Power,FolderOpen,Printer,BookOpen,Undo2,Redo2,Link,Image as ImageIcon,Code,TextQuote,List,ListOrdered,ListChecks,Table,PenLine,Save,Plus,Trash,FileDown,ChevronLeft,ChevronRight,Eraser} from 'lucide';
@@ -39,7 +38,7 @@ const CHECK_ICON='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></s
 const REPO='https://github.com/nekto503/Markdown-Editor';
 const icon=n=>LUC[n]?lucideEl(LUC[n]).outerHTML:`<svg viewBox="0 0 24 24">${SVG[n]||''}</svg>`;
 document.querySelectorAll('[data-i]').forEach(b=>b.innerHTML=icon(b.dataset.i));
-$('#side').innerHTML=[['newWin','plus','Новое окно'],['open','folder','Открыть файл'],['save','save','Сохранить'],['saveAs','saveas','Сохранить как…'],0,['print','print','Печать'],['pdf','pdf','Экспорт в PDF'],['del','trash','Удалить'],0,['quit','power','Выйти'],0,['settings','gear','Настройки'],['about','info','О приложении'],['github','github','GitHub']]
+$('#side').innerHTML=[['newWin','plus','Новое окно'],['open','folder','Открыть файл'],['save','save','Сохранить'],['saveAs','saveas','Сохранить как…'],0,['print','print','Печать'],['pdf','pdf','Экспорт в PDF'],['del','trash','Удалить'],0,['quit','power','Выйти'],0,['settings','gear','Настройки'],['github','github','GitHub']]
 .map(a=>a?`<button data-cmd="${a[0]}">${icon(a[1])}${a[2]}</button>`:'<hr>').join('');
 const maxBtn=$('.win[data-cmd=max]');
 async function syncMax(){try{const m=await win.isMaximized();maxBtn.innerHTML=icon(m?'restore':'max');maxBtn.title=m?'Восстановить':'Развернуть'}catch(e){}}
@@ -56,7 +55,7 @@ const view=new EditorView({parent:$('#editor')});
 const comp=new Compartment();
 const opts=txt=>{const on=(k,x)=>conf[k]?x():[];return [on('wrap',()=>EditorView.lineWrapping),on('numbers',lineNumbers),on('brackets',()=>[closeBrackets(),Prec.high(keymap.of(closeBracketsKeymap))]),
   on('activeLine',highlightActiveLine),on('matches',highlightSelectionMatches),on('invisible',highlightWhitespace),EditorState.tabSize.of(+conf.tab),indentUnit.of(' '.repeat(+conf.tab)),
-  txt?[]:[markdown({base:markdownLanguage,addKeymap:conf.lists}),on('syntax',()=>live),on('folding',()=>listFold)]]};
+  txt?[]:[markdown({base:markdownLanguage,addKeymap:conf.lists}),on('syntax',()=>live)]]};
 const makeState=(doc,txt)=>EditorState.create({doc,extensions:[history(),keymap.of([indentWithTab,...defaultKeymap,...historyKeymap,...searchKeymap]),search({top:true}),
   EditorState.phrases.of({Find:'Найти',Replace:'Заменить',next:'Далее',previous:'Назад',all:'Все','match case':'Регистр','by word':'Целое слово',regexp:'Regex',replace:'Заменить','replace all':'Заменить все',close:'Закрыть'}),
   comp.of(opts(txt)),
@@ -88,15 +87,15 @@ function renderPreview(doc){
     if(conf.toc){const n=document.createElement('nav');n.id='toc';d.querySelectorAll('h1,h2,h3,h4').forEach(h=>{const b=document.createElement('button');b.textContent=h.textContent;b.style.marginLeft=(h.tagName[1]-1)*14+'px';b.onclick=()=>h.scrollIntoView();n.append(b)});d.prepend(n)}
     checkLinks(d)});
 }
-function renderLive(){clearTimeout(liveTimer);if(curMode==='split'||curMode==='read'){const doc=view.state.doc.toString();return renderPreview(plain(cur.path)?'':doc)}return Promise.resolve()}
-function scheduleLive(){if(curMode!=='split'&&curMode!=='read')return;clearTimeout(liveTimer);liveTimer=setTimeout(renderLive,120)}
+function renderLive(){clearTimeout(liveTimer);if(curMode==='read'){const doc=view.state.doc.toString();return renderPreview(plain(cur.path)?'':doc)}return Promise.resolve()}
+function scheduleLive(){if(curMode!=='read')return;clearTimeout(liveTimer);liveTimer=setTimeout(renderLive,120)}
 let linkTimer;
 function checkLinks(d){
   clearTimeout(linkTimer);linkTimer=setTimeout(async()=>{
     if(!cur||!cur.path)return;
     const dir=cur.path.split(/[\\/]/).slice(0,-1).join('/');
     for(const a of d.querySelectorAll('a[href]')){
-      const h=a.getAttribute('href')||'';
+      let h=a.getAttribute('href')||'';
       if(!h||/^([a-z]+:|#|\/\/)/i.test(h))continue;
       if(h.startsWith('/'))h=dir+'/'+h.slice(1);
       else h=dir+'/'+h;
@@ -104,17 +103,15 @@ function checkLinks(d){
     }
   },350);
 }
-function setViewMode(m){curMode=m;const r=m==='read',sp=m==='split';
+function setViewMode(m){curMode=m;const r=m==='read';
   $('#editor').hidden=r;
-  $('#preview').hidden=!r&&!sp;
-  $('#pane-resize').hidden=!sp;
-  $('#pane').classList.toggle('split',sp);
-  $('#m-read').classList.toggle('on',r&&!sp);
+  $('#preview').hidden=!r;
+  $('#m-read').classList.toggle('on',r);
   $('#m-edit').classList.toggle('on',m==='edit');
-  $('.seg').classList.toggle('read',r&&!sp);
-  document.querySelectorAll('#toolbar [data-menu],#toolbar [data-f],[data-cmd=undo],[data-cmd=redo]').forEach(b=>b.disabled=(!sp&&r)&&!plain(cur.path));
-  if(sp||m==='read')renderLive();
-  if(m==='edit'||sp)view.focus()}
+  $('.seg').classList.toggle('read',r);
+  document.querySelectorAll('#toolbar [data-menu],#toolbar [data-f],[data-cmd=undo],[data-cmd=redo]').forEach(b=>b.disabled=r&&!plain(cur.path));
+  if(m==='read')renderLive();
+  if(m==='edit')view.focus()}
 function mode(r){reading=r;setViewMode(r?'read':'edit')}
 
 function wrap(a,b){const st=view.state;
@@ -160,8 +157,8 @@ async function del(){const t=cur;if(!t.path)return closeTab();
 const cmd={new:()=>{reading=false;add()},open:openFile,save:()=>write(),saveAs:()=>write(true),closeTab:()=>closeTab(),
 newWin:()=>new WebviewWindow('w'+Date.now(),{title:'Markdown Editor',width:1200,height:800,decorations:false}),
 min:()=>win.minimize(),max:()=>win.toggleMaximize().then(syncMax),quitWin:()=>win.close(),quit:async()=>(await getAllWindows()).forEach(w=>w.close()),
-print,del,pdf:()=>exportPdf(),undo:()=>undo(view),redo:()=>redo(view),settings:()=>showSettings(),tab:()=>cmd.new(),toggle:()=>mode(!reading),split:()=>cmd.split(),find:()=>{mode(false);openSearchPanel(view)},replace:()=>cmd.find(),about:()=>$('#about').showModal(),github:()=>invoke('open_url',{url:REPO}),
-edit:()=>mode(false),read:()=>mode(true),split:()=>setViewMode(curMode==='split'?'edit':'split'),bold:()=>wrap('**'),italic:()=>wrap('*'),strike:()=>wrap('~~'),code:()=>wrap('`'),link:()=>wrap('[','](https://)'),image:()=>wrap('![','](путь)'),quote:()=>prefix('> '),
+print,del,pdf:()=>exportPdf(),undo:()=>undo(view),redo:()=>redo(view),settings:()=>showSettings(),tab:()=>cmd.new(),toggle:()=>mode(!reading),find:()=>{mode(false);openSearchPanel(view)},replace:()=>cmd.find(),github:()=>invoke('open_url',{url:REPO}),
+edit:()=>mode(false),read:()=>mode(true),bold:()=>wrap('**'),italic:()=>wrap('*'),strike:()=>wrap('~~'),code:()=>wrap('`'),link:()=>wrap('[','](https://)'),image:()=>wrap('![','](путь)'),quote:()=>prefix('> '),
 clear:()=>{const {from,to}=view.state.selection.main;const s=view.state.sliceDoc(from,to);if(s)insert(s.replace(/\*\*|~~|[*`]|^#{1,6} |^> /gm,''))}};
 
 const menus={heads:[...[1,2,3,4,5,6].map(n=>['',`<span class="h${n}">Заголовок H${n}</span>`,()=>prefix('#'.repeat(n)+' ')]),['','Обычный текст',()=>prefix('')]],
@@ -186,7 +183,6 @@ document.addEventListener('mousedown',e=>{if(e.target.closest('#toolbar,.pop'))e
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cmd],[data-menu]');
   if(b?.dataset.menu)return menu(b);if(e.target.closest('[data-sub]'))return;$('#menu').hidden=$('#sub').hidden=true;if(b)cmd[b.dataset.cmd]()});
 $('#grid').onclose=()=>{const d=$('#grid'),f=d.querySelector('form');if(d.returnValue==='ok')table(+f.r.value||1,+f.c.value||1)};
-$('#about-github').onclick=()=>{cmd.github()};
 
 const media=matchMedia('(prefers-color-scheme: dark)');
 function apply(){const root=document.documentElement,st=root.style,v=(k,x)=>x?st.setProperty(k,x):st.removeProperty(k);
@@ -198,9 +194,7 @@ function apply(){const root=document.documentElement,st=root.style,v=(k,x)=>x?st
   localStorage.setItem('view',JSON.stringify(conf))}
 function changed(){apply();if(!cur)return;const fx=t=>comp.reconfigure(opts(plain(t.path)));view.dispatch({effects:fx(cur)});
   for(const t of tabs)if(t!==cur)t.state=t.state.update({effects:fx(t)}).state;view.requestMeasure();drawTabs();
-  if(conf.view==='split'&&curMode!=='split')setViewMode('split');
-  else if(conf.view!=='split'&&curMode==='split')setViewMode(curMode==='read'?'read':'edit');
-  else setViewMode(curMode);
+  setViewMode(curMode);
   renderLive();pos();autosave()}
 media.onchange=apply;
 
@@ -219,13 +213,6 @@ splitter.addEventListener('pointermove',e=>{if(dragging)setSideWidth(e.clientX)}
 splitter.addEventListener('pointerup',()=>{dragging=false;document.body.style.cursor=''});
 splitter.addEventListener('dblclick',()=>setSideWidth(sideWidth<150?236:64));
 
-const paneResize=$('#pane-resize');let paneW=50,paneDrag=false;
-const savedPane=localStorage.getItem('paneWidth');if(savedPane&&Number.isFinite(+savedPane))paneW=+savedPane;
-function setPaneWidth(p){paneW=Math.max(20,Math.min(80,p));const s=paneResize.closest('#pane').style;s.setProperty('--pane',paneW+'%');localStorage.setItem('paneWidth',String(paneW))}
-setPaneWidth(paneW);
-paneResize.addEventListener('pointerdown',e=>{paneDrag=true;paneResize.setPointerCapture(e.pointerId);document.body.style.cursor='col-resize';e.preventDefault()});
-paneResize.addEventListener('pointermove',e=>{if(paneDrag){const r=paneResize.parentElement.getBoundingClientRect();setPaneWidth((e.clientX-r.left)/r.width*100)}});
-paneResize.addEventListener('pointerup',()=>{paneDrag=false;document.body.style.cursor=''});
 async function exportPdf(){
   const previous=curMode, previousTitle=document.title, prevStatus=$('#status').textContent;
   setViewMode('read'); document.title=(name(cur).replace(/\.\w+$/,'')||'Markdown');
@@ -239,14 +226,12 @@ async function exportPdf(){
 }
 const showSettings=settingsUI($('#settings'),changed,{
   'Статистика':()=>{const t=text(cur),n=r=>(t.match(r)||[]).length,w=n(/[\p{L}\p{N}]+/gu);return [`Символов: ${t.length}`,`Без пробелов: ${t.replace(/\s/g,'').length}`,`Слов: ${w}`,`Строк: ${t.split('\n').length}`,`Абзацев: ${t.split(/\n\s*\n/).filter(x=>x.trim()).length}`,`Заголовков: ${n(/^#{1,6} /gm)}`,`Ссылок: ${n(/(?<!!)\[[^\]]*\]\(/g)}`,`Изображений: ${n(/!\[[^\]]*\]\(/g)}`,`Таблиц: ${n(/^\|?\s*:?-{3,}.*\|/gm)}`,`Время чтения: ~${Math.ceil(w/200)} мин`].map(x=>[x])},
-  'Экспорт':()=>[['Экспорт в PDF',()=>cmd.pdf()],['Экспорт в HTML',()=>{html().then(h=>exportAs('html','<!doctype html><meta charset="utf-8">'+h))}],['Экспорт в TXT',()=>{html().then(h=>{const d=document.createElement('template');d.innerHTML=h;exportAs('txt',d.content.textContent)})}],['Копировать как HTML',()=>{html().then(h=>navigator.clipboard.writeText(h))}]],
-  'О приложении':()=>[['Markdown Editor 1.0'],['Библиотеки: Tauri, CodeMirror, marked'],['Сбросить все настройки',()=>{localStorage.removeItem('view');location.reload();return false}]]});
+  'Экспорт':()=>[['Экспорт в PDF',()=>cmd.pdf()],['Экспорт в HTML',()=>{html().then(h=>exportAs('html','<!doctype html><meta charset="utf-8">'+h))}],['Экспорт в TXT',()=>{html().then(h=>{const d=document.createElement('template');d.innerHTML=h;exportAs('txt',d.content.textContent)})}],['Копировать как HTML',()=>{html().then(h=>navigator.clipboard.writeText(h))}]]});
 addEventListener('keydown',e=>{if($('#settings').open)return;const c=combo(e),a=Object.keys(KEYS).find(k=>key(k)===c);if(a&&!(reading&&/^(bold|italic)$/.test(a))){e.preventDefault();e.stopPropagation();cmd[a]()}},true);
 const keep=()=>{if(win.label==='main'&&cur)localStorage.setItem('session',JSON.stringify(conf.restore?tabs.map(t=>t.path?{p:t.path}:{d:text(t)}):[]))};
 win.onCloseRequested(async e=>{if(tabs.some(dirty)&&!await ask('Есть несохранённые изменения. Закрыть окно?',{kind:'warning'}))e.preventDefault();else keep()});
 
 (async()=>{const main=win.label==='main',file=main&&await invoke('startup_file');add();const first=cur;
-  if(conf.view==='split')setViewMode('split');
   if(main&&conf.restore)for(const x of JSON.parse(localStorage.getItem('session')||'[]')){if(x.p)await load(x.p);else if(x.d)add(x.d).saved=''}
   if(file)await load(file);
   if(tabs.length===1&&cur===first&&main&&!localStorage.getItem('session')){const d="# Markdown Editor\n\nЛёгкий и быстрый редактор Markdown файлов для Windows.\n\n- [x] Красивый интерфейс\n- [x] Поддержка всех возможностей\n- [x] Мгновенное сохранение\n\n```js\nconsole.log('Hello, Markdown!');\n```\n";view.dispatch({changes:{from:0,insert:d}});first.saved=d;drawTabs()}
