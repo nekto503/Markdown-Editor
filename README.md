@@ -44,10 +44,10 @@
   <img src="docs/screenshots/app-window.png" alt="Окно Markdown Editor" width="100%">
 </p>
 
-Редактор с документом и подсвеченным кодом:
+Режим чтения с отрендеренным документом и подсвеченным кодом:
 
 <p align="center">
-  <img src="docs/screenshots/app-preview.png" alt="Редактор в тёмной теме" width="100%">
+  <img src="docs/screenshots/app-preview.png" alt="Режим чтения в тёмной теме" width="100%">
 </p>
 
 Скриншоты сделаны в самом приложении.
