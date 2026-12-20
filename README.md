@@ -1,4 +1,4 @@
-﻿# Markdown Editor
+# Markdown Editor
 
 <p align="center">
   <b>Лёгкий и быстрый редактор Markdown-файлов для Windows</b><br>
@@ -11,7 +11,7 @@
   <img alt="Vite 6" src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white">
   <img alt="Rust" src="https://img.shields.io/badge/Rust-1.75%2B-000000?logo=rust&logoColor=white">
   <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-green">
-  <a href="https://github.com/nekto503/Markdown-Editor/releases/tag/v1.1.0"><img alt="Release" src="https://img.shields.io/badge/Release-v1.1.0-2f6bed?logo=github"></a>
+  <a href="https://github.com/nekto503/Markdown-Editor/releases/tag/v1.2.0"><img alt="Release" src="https://img.shields.io/badge/Release-v1.2.0-2f6bed?logo=github"></a>
 </p>
 
 ---
@@ -56,7 +56,7 @@
 
 ### Готовый установщик
 
-1. Перейдите в раздел [Releases](https://github.com/nekto503/Markdown-Editor/releases/tag/v1.1.0) и скачайте последний установщик `Markdown.Editor_x.x.x_x64-setup.exe`.
+1. Перейдите в раздел [Releases](https://github.com/nekto503/Markdown-Editor/releases/tag/v1.2.0) и скачайте последний установщик `Markdown.Editor_x.x.x_x64-setup.exe`.
 2. Если готового релиза ещё нет — соберите установщик из исходников (см. ниже).
 3. Запустите установщик и следуйте инструкциям мастера.
 
@@ -64,7 +64,7 @@
 
 ### Портативная версия
 
-Скачайте `Markdown-Editor-1.1.0-portable.zip` из [Releases](https://github.com/nekto503/Markdown-Editor/releases/tag/v1.1.0), распакуйте в любую папку и запустите `markdown-editor.exe`.
+Скачайте `Markdown-Editor-1.2.0-portable.zip` из [Releases](https://github.com/nekto503/Markdown-Editor/releases/tag/v1.2.0), распакуйте в любую папку и запустите `markdown-editor.exe`.
 
 ### Сборка из исходников
 
