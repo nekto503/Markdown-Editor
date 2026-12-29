@@ -230,6 +230,11 @@ const showSettings=settingsUI($('#settings'),changed,{
 addEventListener('keydown',e=>{if($('#settings').open)return;const c=combo(e),a=Object.keys(KEYS).find(k=>key(k)===c);if(a&&!(reading&&/^(bold|italic)$/.test(a))){e.preventDefault();e.stopPropagation();cmd[a]()}},true);
 const keep=()=>{if(win.label==='main'&&cur)localStorage.setItem('session',JSON.stringify(conf.restore?tabs.map(t=>t.path?{p:t.path}:{d:text(t)}):[]))};
 win.onCloseRequested(async e=>{if(tabs.some(dirty)&&!await ask('Есть несохранённые изменения. Закрыть окно?',{kind:'warning'}))e.preventDefault();else keep()});
+// Если приложение уже запущено и пользователь открывает .md файл — второй процесс
+// уведомляет главное окно (см. src-tauri/src/main.rs); открываем файл вкладкой.
+win.listen('open-file', async e => {
+  for (const p of Array.isArray(e.payload) ? e.payload : [e.payload]) if (p) await load(p);
+});
 
 (async()=>{const main=win.label==='main',file=main&&await invoke('startup_file');add();const first=cur;
   if(main&&conf.restore)for(const x of JSON.parse(localStorage.getItem('session')||'[]')){if(x.p)await load(x.p);else if(x.d)add(x.d).saved=''}
