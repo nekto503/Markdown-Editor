@@ -149,7 +149,8 @@ async function write(as){try{const t=cur;let path=!as&&t.path;
   if(!path)return;const s=text(t);await writeTextFile(path,(conf.eol==='crlf'||conf.eol==='auto'&&t.crlf)?s.replace(/\n/g,'\r\n'):s);const changed=plain(t.path)!==plain(path);t.path=path;t.saved=s;if(changed){view.setState(makeState(s,plain(path)));mode(reading)}drawTabs();$('#status').textContent='Сохранено'}catch(e){message('Не удалось сохранить: '+e)}}
 async function load(path){try{const had=tabs.find(t=>norm(t.path)===norm(path));if(had)return show(had);
   const raw=await readTextFile(path),doc=raw.replace(/\r\n/g,'\n'),empty=!cur.path&&!text(cur)?cur:null;
-  add(doc,path).crlf=raw.includes('\r\n');if(empty){tabs.splice(tabs.indexOf(empty),1);drawTabs()}}catch(e){message('Не удалось открыть: '+e)}}
+  add(doc,path).crlf=raw.includes('\r\n');if(empty){tabs.splice(tabs.indexOf(empty),1);drawTabs()}
+  mode(true);}catch(e){message('Не удалось открыть: '+e)}}
 async function openFile(){const p=await open({filters:[{name:'Текст и Markdown',extensions:['md','markdown','txt']},{name:'Все файлы',extensions:['*']}]});if(p)load(p)}
 async function print(){const r=reading;mode(true);document.title=name(cur).replace(/\.\w+$/,'');
   addEventListener('afterprint',()=>{document.title='Markdown Editor';mode(r)},{once:true});await renderLive();window.print()}
