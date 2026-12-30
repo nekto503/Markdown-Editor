@@ -1,4 +1,5 @@
-﻿import './style.css';
+﻿import 'katex/dist/katex.min.css';
+import './style.css';
 import {Prec,EditorSelection} from '@codemirror/state';
 import {createElement as lucideEl} from 'lucide';
 import {Settings,Strikethrough,Info,SaveAll,Square,Power,FolderOpen,Printer,BookOpen,Undo2,Redo2,Link,Image as ImageIcon,Code,TextQuote,List,ListOrdered,ListChecks,Table,PenLine,Save,Plus,Trash,FileDown,ChevronLeft,ChevronRight,Eraser} from 'lucide';
@@ -51,6 +52,7 @@ const dirty=t=>{const d=(t===cur?view.state:t.state).doc;let c=cache.get(d);if(!
 const label=t=>(conf.dot&&dirty(t)?'• ':'')+(conf.ext?name(t):name(t).replace(/\.\w+$/,''));
 const name=t=>t.path?t.path.split(/[\\/]/).pop():'Без названия';
 const plain=p=>!!p&&!/\.(md|markdown)$/i.test(p);
+const norm=p=>p?p.replace(/[\\/]+$/,'').replace(/[\\/]+/g,'\\').toLowerCase():p;
 const view=new EditorView({parent:$('#editor')});
 const comp=new Compartment();
 const opts=txt=>{const on=(k,x)=>conf[k]?x():[];return [on('wrap',()=>EditorView.lineWrapping),on('numbers',lineNumbers),on('brackets',()=>[closeBrackets(),Prec.high(keymap.of(closeBracketsKeymap))]),
@@ -145,7 +147,7 @@ function editTable(kind){const {doc,selection}=view.state,head=selection.main.he
 async function write(as){try{const t=cur;let path=!as&&t.path;
   if(!path)path=await save({defaultPath:t.path||'Без названия.'+conf.format,filters:[{name:'Markdown',extensions:['md','markdown']},{name:'Обычный текст',extensions:['txt']}]});
   if(!path)return;const s=text(t);await writeTextFile(path,(conf.eol==='crlf'||conf.eol==='auto'&&t.crlf)?s.replace(/\n/g,'\r\n'):s);const changed=plain(t.path)!==plain(path);t.path=path;t.saved=s;if(changed){view.setState(makeState(s,plain(path)));mode(reading)}drawTabs();$('#status').textContent='Сохранено'}catch(e){message('Не удалось сохранить: '+e)}}
-async function load(path){try{const had=tabs.find(t=>t.path===path);if(had)return show(had);
+async function load(path){try{const had=tabs.find(t=>norm(t.path)===norm(path));if(had)return show(had);
   const raw=await readTextFile(path),doc=raw.replace(/\r\n/g,'\n'),empty=!cur.path&&!text(cur)?cur:null;
   add(doc,path).crlf=raw.includes('\r\n');if(empty){tabs.splice(tabs.indexOf(empty),1);drawTabs()}}catch(e){message('Не удалось открыть: '+e)}}
 async function openFile(){const p=await open({filters:[{name:'Текст и Markdown',extensions:['md','markdown','txt']},{name:'Все файлы',extensions:['*']}]});if(p)load(p)}
